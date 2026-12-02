@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>t4.flow — Сайты и Telegram-боты</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Background decorative layer: emerald glow, flowers and butterflies (pointer-events none) -->
+  <div class="bg-decor" aria-hidden="true">
+    <!-- Radial red glows at edges -->
+    <svg class="bg-glow" viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="rg" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#10B981" stop-opacity="0.18"/>
+          <stop offset="60%" stop-color="#10B981" stop-opacity="0.06"/>
+          <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect x="0" y="0" width="100" height="100" fill="url(#rg)" />
+    </svg>
+    <!-- Decorative silhouettes: simple stylized lily and butterflies -->
+    <svg class="bg-art" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+      <g opacity="0.12" fill="#10B981">
+        <path d="M120 480 C110 420 160 360 200 360 C240 360 260 420 240 480 C220 540 140 540 120 480 Z"/>
+        <path d="M700 120 C660 80 620 100 590 140 C560 180 570 220 610 240 C650 260 720 210 700 120 Z"/>
+      </g>
+       <g class="butterflies" fill="#CFF6FF" opacity="0.18">
+        <path class="bf" d="M50 60 C40 40 20 40 10 60 C0 80 20 96 40 80 C60 64 60 72 50 60 Z"/>
+        <path class="bf" d="M720 520 C710 500 690 500 680 520 C670 540 690 556 710 540 C730 524 730 532 720 520 Z"/>
+      </g>
+    </svg>
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#">t4.flow</a>
+      <nav class="nav" id="nav">
+        <a href="#about">Обо мне</a>
+        <a href="#portfolio">Проекты</a>
+        <a href="#services">Услуги и цены</a>
+        <a href="#contact">Заявка</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="#contact">Обсудить проект</a>
+        <button id="navToggle" class="nav-toggle" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+        <div class="container hero-inner">
+            <div class="hero-content">
+            <h1 class="hero-title">Разработка сайтов и Telegram-ботов для бизнеса под ключ</h1>
+            <p class="hero-sub">Проектирование и запуск веб-решений для автоматизации приёма заявок, онлайн-записи и продаж в срок от 24 до 48 часов</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#portfolio">Смотреть работы</a>
+              <a class="btn btn-ghost" href="#contact">Рассчитать стоимость</a>
+            </div>
+            <ul class="hero-feats">
+              <li class="feat">Срок: от 1 дня</li>
+              <li class="feat">Адаптив: 100%</li>
+              <li class="feat">Запуск и поддержка</li>
+            </ul>
+          </div>
+
+          <!-- Right: Steam-like status card -->
+          <aside class="hero-art glass soft-border status-card" aria-label="Статус и навыки">
+              <div class="status-top">
+                <div class="status-online"><span class="dot online"></span> Приём заказов: 24–48 часов</div>
+                <div class="status-business">Разработка сайтов и Telegram-ботов для бизнеса</div>
+              </div>
+            <div class="badges">
+              <span class="badge">HTML5</span>
+              <span class="badge">CSS3</span>
+              <span class="badge">JS</span>
+              <span class="badge">Python</span>
+              <span class="badge">aiogram 3</span>
+              <span class="badge">SQLite</span>
+            </div>
+            <div class="counters">
+              <div class="counter"><strong>4+</strong><small>Проектов</small></div>
+              <div class="counter"><strong>100%</strong><small>Адаптив</small></div>
+              <div class="counter"><strong>от 1 д</strong><small>Запуск</small></div>
+            </div>
+              <div class="guarantees" aria-hidden="false">
+                <div class="guarantee-item">✓ Индивидуальный дизайн под ваш бизнес</div>
+                <div class="guarantee-item">✓ Чистый код и полная адаптация под смартфоны</div>
+                <div class="guarantee-item">✓ Запуск, настройка и техническая поддержка</div>
+              </div>
+          </aside>
+        </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+      <div class="container">
+        <h2 class="section-title">Портфолио</h2>
+        <div class="filters" role="tablist" aria-label="Фильтр проектов">
+          <button class="filter active" data-filter="all">Все</button>
+          <button class="filter" data-filter="sites">Сайты</button>
+          <button class="filter" data-filter="bots">Telegram-боты</button>
+        </div>
+
+        <div class="grid" id="portfolioGrid">
+          <!-- Card 1 -->
+          <article class="card" data-type="sites">
+            <div class="card-media">
+               <img src="site-detailing.png" alt="Лендинг студии автодетейлинга" style="width:100%;height:220px;object-fit:cover;object-position:top left;background:#0B0F19;border-radius:10px;">
+            </div>
+            <div class="card-body">
+              <h3>Лендинг студии автодетейлинга</h3>
+               <p class="tags"><span>HTML5</span><span>CSS3</span><span>JS</span></p>
+                <!-- Ссылка на реальный живой сайт -->
+                <a class="card-btn" href="https://bossstem4.github.io/detailing-nsk/" target="_blank" rel="noopener noreferrer">Открыть живой сайт</a>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card" data-type="sites">
+            <div class="card-media">
+               <img src="site-shop.png" alt="Интернет-магазин игровой периферии" style="width:100%;height:220px;object-fit:cover;object-position:top left;background:#0B0F19;border-radius:10px;">
+            </div>
+            <div class="card-body">
+              <h3>Интернет-магазин игровой периферии</h3>
+               <p class="tags"><span>HTML5</span><span>JS</span><span>Корзина</span></p>
+                  <!-- Ссылка на реальный живой сайт -->
+                  <a class="card-btn" href="https://bossstem4.github.io/gaming-shop/" target="_blank" rel="noopener noreferrer">Открыть живой сайт</a>
+            </div>
+          </article>
+
+          <!-- Card 3 - Telegram bot catalog mockup -->
+          <article class="card" data-type="bots">
+            <div class="card-media bot-mockup" style="height:220px;overflow:hidden;display:flex;flex-direction:column;justify-content:center">
+              <div class="tg-screen">
+                <div class="tg-header">@ybergear_nsk_bot</div>
+                <div class="tg-msg">
+                  <div class="msg-item">Каталог: <strong>Клавиатура X100</strong> — 4990 ₽</div>
+                  <div class="msg-actions">
+                    <button class="tg-btn">Добавить в корзину</button>
+                    <button class="tg-btn">В корзину (2)</button>
+                  </div>
+                </div>
+                <div class="tg-notify">Админ: новое добавление в корзину</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3>Telegram-бот магазина с корзиной и админкой</h3>
+              <p class="tags"><span>Python</span><span>aiogram 3</span><span>SQLite</span></p>
+                <!-- Ссылка на Telegram-бот (нажмите, чтобы открыть в Telegram). Замените ник, если потребуется -->
+                <a class="card-btn" href="https://t.me/ybergear_nsk_bot" target="_blank" rel="noopener noreferrer">Открыть бота в Telegram</a>
+            </div>
+          </article>
+
+          <!-- Card 4 - Telegram booking bot mockup -->
+          <article class="card" data-type="bots">
+            <div class="card-media bot-mockup" style="height:220px;overflow:hidden;display:flex;flex-direction:column;justify-content:center">
+              <div class="tg-screen">
+                <div class="tg-header">@detailing_nsk_book_bot</div>
+                <div class="tg-msg">
+                  <div class="msg-item">Выберите услугу: Полировка</div>
+                  <div class="msg-item">Дата: 22.12.2026</div>
+                  <div class="msg-item">Время: 14:00</div>
+                  <div class="msg-actions">
+                    <button class="tg-btn confirm">Подтвердить</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3>Telegram-бот онлайн-записи клиентов</h3>
+              <p class="tags"><span>Python</span><span>aiogram 3</span><span>SQLite</span></p>
+                <!-- Ссылка на Telegram-бот (нажмите, чтобы открыть в Telegram). Замените ник, если потребуется -->
+                <a class="card-btn" href="https://t.me/detailing_nsk_book_bot" target="_blank" rel="noopener noreferrer">Открыть бота в Telegram</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <h2 class="section-title">Услуги и цены</h2>
+        <div class="services-grid">
+          <!-- Express calculator with custom chips -->
+          <div class="service card glass soft-border" id="expressCalc">
+            <h3>Экспресс-калькулятор</h3>
+            <form id="calcForm">
+              <label>Тип проекта</label>
+              <div class="calc-chips" role="radiogroup" aria-label="Тип проекта">
+                <label class="calc-chip active" data-value="landing" aria-checked="true">
+                  <input type="radio" name="type" value="landing" checked>
+                  <span class="chip-title">Лендинг</span>
+                  <span class="chip-price">3 500 ₽</span>
+                </label>
+                <label class="calc-chip" data-value="bot" aria-checked="false">
+                  <input type="radio" name="type" value="bot">
+                  <span class="chip-title">Telegram-бот</span>
+                  <span class="chip-price">3 000 ₽</span>
+                </label>
+                <label class="calc-chip" data-value="pack" aria-checked="false">
+                  <input type="radio" name="type" value="pack">
+                  <span class="chip-title">Комплект</span>
+                  <span class="chip-price">5 500 ₽</span>
+                </label>
+              </div>
+
+              <label style="margin-top:12px">Опции</label>
+              <div class="calc-chips calc-chips-multi" role="group" aria-label="Дополнительные опции">
+                <label class="calc-chip" data-checkbox="admin" aria-pressed="false">
+                  <input type="checkbox" name="admin">
+                  <span class="chip-title">Админ-панель и база данных</span>
+                  <span class="chip-price">+1 000 ₽</span>
+                </label>
+                <label class="calc-chip" data-checkbox="urgent" aria-pressed="false">
+                  <input type="checkbox" name="urgent">
+                  <span class="chip-title">Срочный запуск за 24 ч</span>
+                  <span class="chip-price">+1 000 ₽</span>
+                </label>
+              </div>
+
+              <div class="calc-result">Итого: <strong id="calcPrice">3 500 ₽</strong></div>
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button id="fixPrice" class="btn btn-primary" type="button">Зафиксировать цену</button>
+                <button id="resetCalc" class="btn btn-ghost" type="button">Сбросить</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Tariff cards: equal height, central highlighted -->
+          <div class="service card glass soft-border tariff-card">
+            <h3>Сайт-лендинг под ключ</h3>
+            <div class="tariff-price">от 3 500 ₽</div>
+            <ul class="tariff-list">
+              <li>Срок 1–2 дня</li>
+              <li>Индивидуальный дизайн</li>
+              <li>Адаптив под телефон и ПК</li>
+              <li>Форма заявок в Telegram</li>
+              <li>Бесплатный запуск на хостинге</li>
+            </ul>
+            <a class="card-btn order-btn" href="#contact" data-service="Сайт-лендинг под ключ">Заказать</a>
+          </div>
+
+          <div class="service card glass soft-border tariff-card hit">
+            <div class="hit-ribbon">Популярный выбор</div>
+            <h3>Telegram-бот для бизнеса</h3>
+            <div class="tariff-price">от 3 000 ₽</div>
+            <ul class="tariff-list">
+              <li>Срок 1–2 дня</li>
+              <li>Онлайн-запись или каталог с корзиной</li>
+              <li>Удобная админ-панель в Telegram</li>
+              <li>База клиентов SQLite</li>
+              <li>Помощь с установкой на сервер</li>
+            </ul>
+            <a class="card-btn order-btn" href="#contact" data-service="Telegram-бот для бизнеса">Заказать</a>
+          </div>
+
+          <div class="service card glass soft-border tariff-card">
+            <h3>Комплект: Сайт + Telegram-бот</h3>
+            <div class="tariff-price">от 5 500 ₽</div>
+            <ul class="tariff-list">
+              <li>Срок 2–3 дня</li>
+              <li>Сайт и бот в едином стиле</li>
+              <li>Мгновенная передача заявок с сайта в бота</li>
+              <li>Настройка приёма заказов 24/7</li>
+              <li>Приоритетная поддержка</li>
+            </ul>
+            <a class="card-btn order-btn" href="#contact" data-service="Комплект: Сайт + Telegram-бот">Заказать</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2 class="section-title">Быстрая заявка</h2>
+        <div class="contact-grid two-col">
+          <!-- Левая колонка: Форма заявки -->
+          <form id="leadForm" class="lead-form card glass lead-left" aria-label="Форма заявки">
+            <label>Имя<input name="name" required placeholder="Ваше имя"></label>
+            <label>Ниша / задача<input id="taskInput" name="task" required placeholder="Коротко о задаче"></label>
+            <label>Telegram или телефон<input name="contact" required placeholder="@username или +7..."></label>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Отправить заявку</button>
+            </div>
+          </form>
+
+          <!-- Правая колонка: Контакты и режим работы (плашки-заглушки) -->
+          <aside class="card glass contacts-card" aria-label="Контакты и режим работы">
+            <h3>t4.flow — Контакты и режим работы</h3>
+            <!-- Заменить заглушку на рабочий Telegram -->
+            <!-- Заменить заглушку на рабочий Telegram -->
+            <div class="contact-item"><strong>Telegram:</strong> <a class="ice-link" href="https://t.me" target="_blank" rel="noopener noreferrer">@t4_flow</a></div>
+            <div class="contact-item"><strong>Email:</strong> <a class="ice-link" href="mailto:t4flow-pro@ya.ru">t4flow-pro@ya.ru</a></div>
+            <div class="contact-item"><strong>Время ответа:</strong> <span>в течение 15 минут (ежедневно 10:00–22:00)</span></div>
+            <div class="contact-item"><strong>Формат работы:</strong> <span>онлайн по всей РФ и Новосибирску</span></div>
+            <div style="margin-top:12px">
+              <a class="btn btn-outline" href="#contact">Оставить заявку</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <a class="footer-logo" href="#">t4.flow</a>
+      <div class="footer-copy">t4.flow — Сайты и Telegram-боты</div>
+    </div>
+  </footer>
+
+  <!-- Visual cursor-following glow (pointer-events:none) -->
+  <div id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Scroll to top button -->
+  <button id="scrollTop" class="scroll-top" aria-label="Наверх">Наверх ↑</button>
+
+  <!-- Top toast notification (appears on form submit) -->
+  <div id="toast" aria-hidden="true"></div>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <strong>Заявка отправлена!</strong>
+      <p>Я свяжусь с вами в ближайшее время.</p>
+        <div class="modal-actions">
+        <button id="modalClose" class="btn btn-primary">Закрыть</button>
+        <!-- TODO: добавить рабочий Telegram завтра -->
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
